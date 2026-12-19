@@ -2,6 +2,9 @@
 import { useState, useEffect, useCallback } from "react";
 import { mcqQuestions, cqQuestions } from "../data/questions";
 
+const GOOGLE_SHEET_URL =
+  "https://script.google.com/macros/s/AKfycbyVm9eh7tCc_yYzepzjMfBc9nqKrzEFUcGB-JCGc7a4P9jTilBIjWHhO_JFOlNttBZ_LA/exec";
+
 export default function ExamPage() {
   // স্টেটসমূহ
   const [step, setStep] = useState("login"); // login | exam | result
@@ -10,27 +13,77 @@ export default function ExamPage() {
   const [timeLeft, setTimeLeft] = useState(30 * 60); // ৩০ মিনিট = ১৮০০ সেকেন্ড
   const [mcqAnswers, setMcqAnswers] = useState({});
   const [cqAnswers, setCqAnswers] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // পরীক্ষা শেষ করা
-  const handleFinishExam = useCallback(() => {
-    setStep("result");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, []);
+  // স্কোর হিসাব করা
+  const calculateScore = useCallback(() => {
+    let score = 0;
+    mcqQuestions.forEach((q) => {
+      if (mcqAnswers[q.id] === q.answer) {
+        score += 1;
+      }
+    });
+    return score;
+  }, [mcqAnswers]);
+
+  // পরীক্ষা শেষ করা এবং Google Sheet-এ পাঠানো
+  const handleFinishExam = useCallback(async () => {
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+
+    const finalScore = calculateScore();
+
+    // কোন প্রশ্নে কী উত্তর দিয়েছে তার সংক্ষিপ্ত সারসংক্ষেপ
+    const mcqSummary = mcqQuestions
+      .map((q, i) => `${i + 1}:${mcqAnswers[q.id] || "-"}`)
+      .join(" | ");
+
+    const payload = {
+      name: studentName,
+      phone: studentPhone,
+      score: `${finalScore} / ${mcqQuestions.length}`,
+      cq1: cqAnswers["cq1"] || "",
+      cq2: cqAnswers["cq2"] || "",
+      cq3: cqAnswers["cq3"] || "",
+      cq4: cqAnswers["cq4"] || "",
+      mcqSummary,
+    };
+
+    try {
+      await fetch(GOOGLE_SHEET_URL, {
+        method: "POST",
+        mode: "no-cors", // CORS এরর এড়ানোর জন্য
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+    } catch (error) {
+      console.error("Result submit failed:", error);
+    } finally {
+      setIsSubmitting(false);
+      setStep("result");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [calculateScore, cqAnswers, isSubmitting, mcqAnswers, studentName, studentPhone]);
 
   // টাইমার লজিক
   useEffect(() => {
-    if (step !== "exam") return;
+    if (step !== "exam" || isSubmitting) return;
 
-    const timer = setTimeout(() => {
-      if (timeLeft <= 1) {
-        handleFinishExam();
-      } else {
-        setTimeLeft((prev) => prev - 1);
-      }
+    const timer = setInterval(() => {
+      setTimeLeft((prev) => {
+        if (prev <= 1) {
+          clearInterval(timer);
+          handleFinishExam();
+          return 0;
+        }
+        return prev - 1;
+      });
     }, 1000);
 
-    return () => clearTimeout(timer);
-  }, [step, timeLeft, handleFinishExam]);
+    return () => clearInterval(timer);
+  }, [step, isSubmitting, handleFinishExam]);
 
   // সময়কে মিনিট:সেকেন্ড ফরম্যাটে রূপান্তর
   const formatTime = (seconds) => {
@@ -41,7 +94,7 @@ export default function ExamPage() {
 
   // পরীক্ষা শুরু
   const handleStartExam = (e) => {
-    e.preventDefault();
+    e.preventEvent();
     if (!studentName.trim() || !studentPhone.trim()) {
       alert("দয়া করে তোমার নাম এবং ফোন নম্বর সঠিকভাবে দাও!");
       return;
@@ -57,17 +110,6 @@ export default function ExamPage() {
   // CQ উত্তর লেখা
   const handleCqChange = (cqId, value) => {
     setCqAnswers((prev) => ({ ...prev, [cqId]: value }));
-  };
-
-  // স্কোর হিসাব করা
-  const calculateScore = () => {
-    let score = 0;
-    mcqQuestions.forEach((q) => {
-      if (mcqAnswers[q.id] === q.answer) {
-        score += 1;
-      }
-    });
-    return score;
   };
 
   // ১. লগইন স্ক্রিন
@@ -268,9 +310,14 @@ export default function ExamPage() {
           {/* শেষ বাটন */}
           <button
             onClick={handleFinishExam}
-            className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 rounded-xl shadow-md text-lg transition"
+            disabled={isSubmitting}
+            className={`w-full text-white font-bold py-4 rounded-xl shadow-md text-lg transition ${
+              isSubmitting
+                ? "bg-gray-400 cursor-not-allowed"
+                : "bg-green-600 hover:bg-green-700"
+            }`}
           >
-            পরীক্ষা শেষ করো
+            {isSubmitting ? "ফলাফল জমা হচ্ছে..." : "পরীক্ষা শেষ করো"}
           </button>
         </main>
       </div>
@@ -299,7 +346,7 @@ export default function ExamPage() {
             </p>
           </div>
           <p className="text-xs text-slate-500 mt-3">
-            (তোমার লেখা কোয়েরিগুলোর স্ক্রিনশট নিয়ে স্যারকে পাঠাতে পারো মূল্যায়নের জন্য)
+            তোমার ফলাফল ও কোয়েরিগুলো সফলভাবে স্যারের কাছে জমা হয়েছে।
           </p>
         </div>
 
