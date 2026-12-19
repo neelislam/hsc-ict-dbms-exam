@@ -1,205 +1,310 @@
+
 export const mcqQuestions = [
   {
     id: 1,
-    question: "কোনটি ডেটাবেসের ক্ষুদ্রতম একক?",
-    options: ["টেবিল", "রেকর্ড", "ফিল্ড", "ফাইল"],
-    answer: "ফিল্ড"
+    question: "একটি কলেজের ডেটাবেসে Student_ID, Name, Department এবং Phone সংরক্ষিত আছে। Student_ID-এর মান প্রতিটি শিক্ষার্থীর জন্য আলাদা। Student_ID কোন ধরনের Key?",
+    options: ["Foreign Key", "Primary Key", "Secondary Key", "Composite Key"],
+    answer: "Primary Key"
   },
   {
     id: 2,
-    question: "একই ধরনের একাধিক রেকর্ডের সমষ্টিকে কী বলে?",
-    options: ["ফিল্ড", "টেবিল বা ফাইল", "ডেটাবেস", "কলাম"],
-    answer: "টেবিল বা ফাইল"
+<<<<<<< HEAD
+    question: "একটি Student টেবিলে একই শিক্ষার্থীর নাম একাধিকবার থাকতে পারে। কিন্তু Roll Number কখনো একই হবে না। কোন ফিল্ডটি Primary Key হিসেবে নির্বাচন করা সবচেয়ে যৌক্তিক?",
+=======
+    question: "একটি Student টেবিলে একই শিক্ষার্থীর নাম একাধিকবার থাকতে পারে। কিন্তু Roll Number কখনো একই হবে না। কোন ফিল্ডটি Primary Key হিসেবে নির্বাচন করা সবচেয়ে যৌক্তিক?",
+>>>>>>> 398eef3 (Store CQ questions with student answers in Google Sheet)
+    options: ["Name", "Department", "Roll Number", "Address"],
+    answer: "Roll Number"
   },
   {
     id: 3,
-    question: "নিচের কোনটি DBMS-এর উদাহরণ?",
-    options: ["এমএস ওয়ার্ড", "ওরাকল", "ফটোশপ", "পাওয়ার পয়েন্ট"],
-    answer: "ওরাকল"
+<<<<<<< HEAD
+    question: "একটি প্রতিষ্ঠানের Student এবং Department নামে দুটি টেবিল রয়েছে। Student টেবিলের Department_ID ফিল্ডটি Department টেবিলের Primary Key-কে নির্দেশ করে। এটি কী?",
+=======
+    question: "একটি প্রতিষ্ঠানের Student এবং Department নামে দুটি টেবিল রয়েছে। Student টেবিলের Department_ID ফিল্ডটি Department টেবিলের Primary Key-কে নির্দেশ করে। এটি কী?",
+>>>>>>> 398eef3 (Store CQ questions with student answers in Google Sheet)
+    options: ["Candidate Key", "Foreign Key", "Composite Key", "Super Key"],
+    answer: "Foreign Key"
   },
   {
     id: 4,
-    question: "কোনো টেবিলের প্রতিটি রেকর্ডকে অদ্বিতীয়ভাবে শনাক্ত করার জন্য কোন ফিল্ড ব্যবহৃত হয়?",
-    options: ["ফরেন কি", "কম্পোজিট কি", "প্রাইমারি কি", "ক্যান্ডিডেট কি"],
-    answer: "প্রাইমারি কি"
+<<<<<<< HEAD
+    question: "একটি টেবিলে ৫০টি রেকর্ড এবং ৬টি ফিল্ড রয়েছে। টেবিলটিতে মোট কতটি সারি ও কলাম থাকবে?",
+=======
+    question: "একটি টেবিলে ৫০টি রেকর্ড এবং ৬টি ফিল্ড রয়েছে। টেবিলটিতে মোট কতটি সারি ও কলাম থাকবে?",
+>>>>>>> 398eef3 (Store CQ questions with student answers in Google Sheet)
+    options: ["৬টি সারি ও ৫০টি কলাম", "৫০টি সারি ও ৬টি কলাম", "৫৬টি সারি ও কলাম", "৩০০টি সারি ও কলাম"],
+    answer: "৫০টি সারি ও ৬টি কলাম"
   },
   {
     id: 5,
-    question: "একটি টেবিলের প্রাইমারি কি যখন অন্য টেবিলে ব্যবহৃত হয়, তখন তাকে কী বলে?",
-    options: ["প্রাইমারি কি", "ফরেন কি", "সুপার কি", "সেকেন্ডারি কি"],
-    answer: "ফরেন কি"
+<<<<<<< HEAD
+    question: "একটি লাইব্রেরিতে প্রতিটি বইয়ের জন্য একটি Book_ID, Book_Name এবং Price রাখা হয়। Book_ID দিয়ে প্রতিটি বইকে আলাদাভাবে শনাক্ত করা হয়। Book_ID-এর বৈশিষ্ট্য কোনটি?",
+=======
+    question: "একটি লাইব্রেরিতে প্রতিটি বইয়ের জন্য একটি Book_ID, Book_Name এবং Price রাখা হয়। Book_ID দিয়ে প্রতিটি বইকে আলাদাভাবে শনাক্ত করা হয়। Book_ID-এর বৈশিষ্ট্য কোনটি?",
+>>>>>>> 398eef3 (Store CQ questions with student answers in Google Sheet)
+    options: ["Null Value", "Unique Identifier", "Duplicate Field", "Foreign Record"],
+    answer: "Unique Identifier"
   },
   {
     id: 6,
-    question: "কোন ডেটা টাইপের সাহায্যে ছবি বা অডিও সংরক্ষণ করা যায়?",
-    options: ["টেক্সট", "নাম্বার", "মেমো", "ওএলই অবজেক্ট"],
-    answer: "ওএলই অবজেক্ট"
+<<<<<<< HEAD
+    question: "একটি ব্যাংক অ্যাকাউন্টের Balance ফিল্ডে ২৫০০০.৫০ টাকা সংরক্ষণ করতে হবে। কোন Data Type সবচেয়ে উপযোগী?",
+=======
+    question: "একটি ব্যাংক অ্যাকাউন্টের Balance ফিল্ডে ২৫০০০.৫০ টাকা সংরক্ষণ করতে হবে। কোন Data Type সবচেয়ে উপযোগী?",
+>>>>>>> 398eef3 (Store CQ questions with student answers in Google Sheet)
+    options: ["Text", "Currency", "Yes/No", "AutoNumber"],
+    answer: "Currency"
   },
   {
     id: 7,
-    question: "ডেটাবেস টেবিলের একটি সারি বা রো-কে কী বলা হয়?",
-    options: ["ফিল্ড", "রেকর্ড", "কলাম", "এনটিটি"],
-    answer: "রেকর্ড"
+<<<<<<< HEAD
+    question: "একটি অনলাইন পরীক্ষার ডেটাবেসে Student_ID স্বয়ংক্রিয়ভাবে ১, ২, ৩, ৪ এভাবে তৈরি করতে হবে। কোন Data Type ব্যবহার করা উচিত?",
+=======
+    question: "একটি অনলাইন পরীক্ষার ডেটাবেসে Student_ID স্বয়ংক্রিয়ভাবে ১, ২, ৩, ৪ এভাবে তৈরি করতে হবে। কোন Data Type ব্যবহার করা উচিত?",
+>>>>>>> 398eef3 (Store CQ questions with student answers in Google Sheet)
+    options: ["Short Text", "Number", "AutoNumber", "Date/Time"],
+    answer: "AutoNumber"
   },
   {
     id: 8,
-    question: "ছোট থেকে বড় বা বড় থেকে ছোট ক্রমানুসারে ডেটা সাজানোকে কী বলে?",
-    options: ["সার্চিং", "সর্টিং", "ইনডেক্সিং", "কোয়েরি"],
-    answer: "সর্টিং"
+<<<<<<< HEAD
+    question: "একটি প্রতিষ্ঠানের কর্মচারীদের ছবিও ডেটাবেসে সংরক্ষণ করতে হবে। MS Access-এর প্রচলিত Data Type অনুযায়ী কোনটি ব্যবহার করা যায়?",
+=======
+    question: "একটি প্রতিষ্ঠানের কর্মচারীদের ছবিও ডেটাবেসে সংরক্ষণ করতে হবে। MS Access-এর প্রচলিত Data Type অনুযায়ী কোনটি ব্যবহার করা যায়?",
+>>>>>>> 398eef3 (Store CQ questions with student answers in Google Sheet)
+    options: ["Currency", "OLE Object", "Yes/No", "AutoNumber"],
+    answer: "OLE Object"
   },
   {
     id: 9,
-    question: "মূল ডেটাবেস ফাইলের কোনো পরিবর্তন না করে ডেটাকে নির্দিষ্ট ক্রমে সাজানোকে কী বলে?",
-    options: ["সর্টিং", "ফিল্টারিং", "ইনডেক্সিং", "মডেলিং"],
-    answer: "ইনডেক্সিং"
+<<<<<<< HEAD
+    question: "একটি ডেটাবেসে ১০,০০০ শিক্ষার্থীর তথ্য রয়েছে। নির্দিষ্ট Roll Number-এর শিক্ষার্থী দ্রুত খুঁজে বের করতে Index তৈরি করা হলো। এর প্রধান উদ্দেশ্য কী?",
+    options: ["ডেটা মুছে ফেলা", "ডেটা অনুসন্ধান দ্রুত করা", "ডেটার আকার বাড়ানো", "টেবিলের নাম পরিবর্তন করা"],
+=======
+    question: "একটি ডেটাবেসে ১০,০০০ শিক্ষার্থীর তথ্য রয়েছে। নির্দিষ্ট Roll Number-এর শিক্ষার্থী দ্রুত খুঁজে বের করতে Index তৈরি করা হলো। এর প্রধান উদ্দেশ্য কী?",
+    options: ["ডেটা মুছে ফেলা", "ডেটা অনুসন্ধান দ্রুত করা", "ডেটার আকার বাড়ানো", "টেবিলের নাম পরিবর্তন করা"],
+>>>>>>> 398eef3 (Store CQ questions with student answers in Google Sheet)
+    answer: "ডেটা অনুসন্ধান দ্রুত করা"
   },
   {
     id: 10,
-    question: "SQL এর পূর্ণরূপ কোনটি?",
-    options: ["স্ট্রাকচার্ড কোয়েরি ল্যাঙ্গুয়েজ", "সিম্পল কোয়েরি ল্যাঙ্গুয়েজ", "সিস্টেম কোয়েরি ল্যাঙ্গুয়েজ", "স্ট্যান্ডার্ড কোয়েরি ল্যাঙ্গুয়েজ"],
-    answer: "স্ট্রাকচার্ড কোয়েরি ল্যাঙ্গুয়েজ"
+    question: "একটি টেবিলের সব শিক্ষার্থীর নাম A থেকে Z ক্রমে সাজাতে হলে কোন পদ্ধতি ব্যবহার করতে হবে?",
+    options: ["Descending Sorting", "Ascending Sorting", "Filtering", "Encryption"],
+    answer: "Ascending Sorting"
   },
   {
     id: 11,
-    question: "ডেটাবেস থেকে শর্তসাপেক্ষে নির্দিষ্ট ডেটা খুঁজে বের করার প্রক্রিয়াকে কী বলে?",
-    options: ["সর্টিং", "ইনডেক্সিং", "কোয়েরি", "রিলেশন"],
-    answer: "কোয়েরি"
+<<<<<<< HEAD
+    question: "একটি কলেজের ডেটাবেসে ৫০০ জন শিক্ষার্থীর তথ্য রয়েছে। শুধু বিজ্ঞান বিভাগের শিক্ষার্থীদের তথ্য দেখাতে হবে। কোন পদ্ধতি সবচেয়ে উপযোগী?",
+=======
+    question: "একটি কলেজের ডেটাবেসে ৫০০ জন শিক্ষার্থীর তথ্য রয়েছে। শুধু বিজ্ঞান বিভাগের শিক্ষার্থীদের তথ্য দেখাতে হবে। কোন পদ্ধতি সবচেয়ে উপযোগী?",
+>>>>>>> 398eef3 (Store CQ questions with student answers in Google Sheet)
+    options: ["Sorting", "Filtering", "Indexing", "Encryption"],
+    answer: "Filtering"
   },
   {
     id: 12,
-    question: "দুই বা ততোধিক টেবিলের মধ্যে সম্পর্ক স্থাপন করার জন্য কোনটি আবশ্যক?",
-    options: ["কমন ফিল্ড", "ডেটা টাইপ", "মেমো ফিল্ড", "কারেন্সি ফিল্ড"],
-    answer: "কমন ফিল্ড"
+<<<<<<< HEAD
+    question: "একটি বিদ্যালয়ে একজন শিক্ষক একাধিক শিক্ষার্থীকে পড়ান। কিন্তু প্রতিটি শিক্ষার্থীর জন্য একজন নির্দিষ্ট শ্রেণিশিক্ষক রয়েছে। শিক্ষক ও শিক্ষার্থীর মধ্যে সম্পর্ক কোনটি?",
+=======
+    question: "একটি বিদ্যালয়ে একজন শিক্ষক একাধিক শিক্ষার্থীকে পড়ান। কিন্তু প্রতিটি শিক্ষার্থীর জন্য একজন নির্দিষ্ট শ্রেণিশিক্ষক রয়েছে। শিক্ষক ও শিক্ষার্থীর মধ্যে সম্পর্ক কোনটি?",
+>>>>>>> 398eef3 (Store CQ questions with student answers in Google Sheet)
+    options: ["One-to-One", "One-to-Many", "Many-to-Many", "No Relationship"],
+    answer: "One-to-Many"
   },
   {
     id: 13,
-    question: "একজন শিক্ষকের সাথে অনেক ছাত্রের সম্পর্ক কোন ধরনের রিলেশনশিপ?",
-    options: ["এক-থেকে-এক", "এক-থেকে-অনেক", "অনেক-থেকে-এক", "অনেক-থেকে-অনেক"],
-    answer: "এক-থেকে-অনেক"
+<<<<<<< HEAD
+    question: "একটি বিশ্ববিদ্যালয়ে একজন শিক্ষার্থী একাধিক কোর্স করতে পারে এবং একটি কোর্সে একাধিক শিক্ষার্থী ভর্তি হতে পারে। এটি কোন ধরনের Relationship?",
+=======
+    question: "একটি বিশ্ববিদ্যালয়ে একজন শিক্ষার্থী একাধিক কোর্স করতে পারে এবং একটি কোর্সে একাধিক শিক্ষার্থী ভর্তি হতে পারে। এটি কোন ধরনের Relationship?",
+>>>>>>> 398eef3 (Store CQ questions with student answers in Google Sheet)
+    options: ["One-to-One", "One-to-Many", "Many-to-Many", "Many-to-One"],
+    answer: "Many-to-Many"
   },
   {
     id: 14,
-    question: "মুদ্রা বা টাকা-পয়সা সংক্রান্ত ডেটার জন্য কোন ডেটা টাইপ উপযোগী?",
-    options: ["নাম্বার", "কারেন্সি", "টেক্সট", "অটো নাম্বার"],
-    answer: "কারেন্সি"
+    question: "একটি Student টেবিলের Primary Key হিসেবে Roll ব্যবহৃত হচ্ছে। অন্য একটি Result টেবিলে একই Roll সংরক্ষিত আছে। Result টেবিলের Roll ফিল্ডটি কী হিসেবে কাজ করতে পারে?",
+    options: ["Foreign Key", "AutoNumber", "Composite Record", "Null Key"],
+    answer: "Foreign Key"
   },
   {
     id: 15,
-    question: "কোন ডেটা টাইপটি শুধুমাত্র হ্যাঁ বা না মান সংরক্ষণ করে?",
-    options: ["টেক্সট", "নাম্বার", "ইয়েস/নো", "লুকআপ উইজার্ড"],
-    answer: "ইয়েস/নো"
+<<<<<<< HEAD
+    question: "একটি ডেটাবেসে একই শিক্ষার্থীর নাম, ঠিকানা ও ফোন নম্বর বিভিন্ন টেবিলে বারবার সংরক্ষণ করা হচ্ছে। এতে কোন সমস্যা সৃষ্টি হয়?",
+=======
+    question: "একটি ডেটাবেসে একই শিক্ষার্থীর নাম, ঠিকানা ও ফোন নম্বর বিভিন্ন টেবিলে বারবার সংরক্ষণ করা হচ্ছে। এতে কোন সমস্যা সৃষ্টি হয়?",
+>>>>>>> 398eef3 (Store CQ questions with student answers in Google Sheet)
+    options: ["Data Encryption", "Data Redundancy", "Data Sorting", "Data Filtering"],
+    answer: "Data Redundancy"
   },
   {
     id: 16,
-    question: "ডেটাবেসের নিরাপত্তা নিশ্চিত করতে নিচের কোনটি ব্যবহৃত হয়?",
-    options: ["সর্টিং", "ইনডেক্সিং", "এনক্রিপশন", "রিপোর্ট"],
-    answer: "এনক্রিপশন"
+<<<<<<< HEAD
+    question: "একটি ডেটাবেসে নতুন টেবিল তৈরি করতে SQL-এর কোন কমান্ড ব্যবহৃত হয়?",
+=======
+    question: "একটি ডেটাবেসে নতুন টেবিল তৈরি করতে SQL-এর কোন কমান্ড ব্যবহৃত হয়?",
+>>>>>>> 398eef3 (Store CQ questions with student answers in Google Sheet)
+    options: ["INSERT", "UPDATE", "CREATE", "SELECT"],
+    answer: "CREATE"
   },
   {
     id: 17,
-    question: "বর্ণানুক্রমিকভাবে A থেকে Z পর্যন্ত সাজানোকে কী বলে?",
-    options: ["অ্যাসেন্ডিং সর্টিং", "ডিসেন্ডিং সর্টিং", "ইনডেক্সিং", "ফিল্টারিং"],
-    answer: "অ্যাসেন্ডিং সর্টিং"
+    question: "একটি প্রতিষ্ঠানের Employee টেবিল থেকে সব রেকর্ড দেখতে কোন SQL Query সঠিক?",
+    options: ["SELECT * FROM Employee;", "SHOW ALL Employee;", "DISPLAY Employee;", "GET Employee ALL;"],
+    answer: "SELECT * FROM Employee;"
   },
   {
     id: 18,
-    question: "কোনো ফিল্ডে ডেটা না থাকলে বা ফাঁকা থাকলে তাকে কী বলে?",
-    options: ["জিরো", "নাল ভ্যালু", "ফাঁকা টেক্সট", "এরর"],
-    answer: "নাল ভ্যালু"
+    question: "Student টেবিলের Department ফিল্ডে 'Science' থাকা রেকর্ডগুলো বের করতে কোন SQL Query সঠিক?",
+    options: [
+      "SELECT * FROM Student WHERE Department = 'Science';",
+      "SELECT Department FROM Student;",
+      "DELETE FROM Student WHERE Department = 'Science';",
+      "UPDATE Student SET Department = 'Science';"
+    ],
+    answer: "SELECT * FROM Student WHERE Department = 'Science';"
   },
   {
     id: 19,
-    question: "স্বয়ংক্রিয়ভাবে ক্রমিক নম্বর তৈরির জন্য কোন ডেটা টাইপ ব্যবহৃত হয়?",
-    options: ["নাম্বার", "অটো নাম্বার", "টেক্সট", "ডেট/টাইম"],
-    answer: "অটো নাম্বার"
+    question: "একটি Student টেবিলে নতুন শিক্ষার্থীর তথ্য যোগ করতে কোন SQL Command ব্যবহার করতে হবে?",
+    options: ["SELECT", "INSERT INTO", "UPDATE", "ALTER"],
+    answer: "INSERT INTO"
   },
   {
     id: 20,
-    question: "ডেটাবেস টেবিলে নতুন ডেটা প্রবেশ করানোর জন্য কোন স্টেটমেন্ট ব্যবহৃত হয়?",
-    options: ["তৈরি করা (CREATE)", "সংযোজন করা (INSERT)", "দেখা (SELECT)", "মুছে ফেলা (DELETE)"],
-    answer: "সংযোজন করা (INSERT)"
+    question: "একটি Employee টেবিলের Salary ফিল্ডের সব কর্মচারীর বেতন ৫০০০ টাকা বৃদ্ধি করতে কোন SQL Command ব্যবহার করা হবে?",
+    options: ["INSERT", "DELETE", "UPDATE", "DROP"],
+    answer: "UPDATE"
   },
   {
     id: 21,
-    question: "নতুন ডেটাবেস টেবিল তৈরি করার জন্য কোন কমান্ডটি ব্যবহৃত হয়?",
-    options: ["টেবিল তৈরি", "ডিলিট টেবিল", "আপডেট টেবিল", "ড্রপ টেবিল"],
-    answer: "টেবিল তৈরি"
+<<<<<<< HEAD
+    question: "নিচের কোন SQL Command একটি টেবিলের কাঠামো পরিবর্তন করতে ব্যবহৃত হয়?",
+=======
+    question: "নিচের কোন SQL Command একটি টেবিলের কাঠামো পরিবর্তন করতে ব্যবহৃত হয়?",
+>>>>>>> 398eef3 (Store CQ questions with student answers in Google Sheet)
+    options: ["SELECT", "ALTER TABLE", "INSERT INTO", "DELETE FROM"],
+    answer: "ALTER TABLE"
   },
   {
     id: 22,
-    question: "ডেটাবেসের অপ্রয়োজনীয় ডেটা বা একই ডেটার পুনরাবৃত্তিকে কী বলে?",
-    options: ["ডেটা সিকিউরিটি", "ডেটা রিডান্ডেন্সি", "ডেটা এনক্রিপশন", "ডেটা ইন্টেগ্রিটি"],
-    answer: "ডেটা রিডান্ডেন্সি"
+    question: "একটি ডেটাবেস থেকে Employee নামের সম্পূর্ণ টেবিলটি মুছে ফেলতে কোন Command ব্যবহার করতে হবে?",
+    options: ["DELETE FROM Employee;", "DROP TABLE Employee;", "UPDATE Employee;", "REMOVE Employee;"],
+    answer: "DROP TABLE Employee;"
   },
   {
     id: 23,
-    question: "টেবিলের কাঠামো তৈরি বা পরিবর্তন করতে কোন ল্যাঙ্গুয়েজ ব্যবহৃত হয়?",
-    options: ["ডেটা ডেফিনিশন ল্যাঙ্গুয়েজ", "ডেটা ম্যানিপুলেশন ল্যাঙ্গুয়েজ", "ডেটা কন্ট্রোল ল্যাঙ্গুয়েজ", "কোয়েরি ল্যাঙ্গুয়েজ"],
-    answer: "ডেটা ডেফিনিশন ল্যাঙ্গুয়েজ"
+<<<<<<< HEAD
+    question: "একটি টেবিলের নির্দিষ্ট শর্ত পূরণকারী রেকর্ডগুলো মুছে ফেলতে কোন SQL Command ব্যবহার করা হয়?",
+=======
+    question: "একটি টেবিলের নির্দিষ্ট শর্ত পূরণকারী রেকর্ডগুলো মুছে ফেলতে কোন SQL Command ব্যবহার করা হয়?",
+>>>>>>> 398eef3 (Store CQ questions with student answers in Google Sheet)
+    options: ["DROP", "DELETE", "ALTER", "CREATE"],
+    answer: "DELETE"
   },
   {
     id: 24,
-    question: "নিচের কোনটি ডেটা ম্যানিপুলেশন ল্যাঙ্গুয়েজের কাজ?",
-    options: ["টেবিল তৈরি করা", "টেবিল মুছে ফেলা", "ডেটা সংযোজন ও হালনাগাদ", "টেবিলের কাঠামো পরিবর্তন"],
-    answer: "ডেটা সংযোজন ও হালনাগাদ"
+<<<<<<< HEAD
+    question: "নিচের কোন SQL Statement-এ ভুল রয়েছে? উদ্দেশ্য হলো Student টেবিল থেকে Name ও Roll দেখানো।",
+=======
+    question: "নিচের কোন SQL Statement-এ ভুল রয়েছে? উদ্দেশ্য হলো Student টেবিল থেকে Name ও Roll দেখানো।",
+>>>>>>> 398eef3 (Store CQ questions with student answers in Google Sheet)
+    options: [
+      "SELECT Name, Roll FROM Student;",
+      "SELECT * FROM Student;",
+      "SELECT Name Roll FROM Student;",
+      "SELECT Roll, Name FROM Student;"
+    ],
+    answer: "SELECT Name Roll FROM Student;"
   },
   {
     id: 25,
-    question: "RDBMS এর পূর্ণরূপ কোনটি?",
-    options: ["রিলেশনাল ডেটাবেস ম্যানেজমেন্ট সিস্টেম", "রেন্ডম ডেটাবেস ম্যানেজমেন্ট সিস্টেম", "রিয়েল ডেটাবেস ম্যানেজমেন্ট সিস্টেম", "রিলেটেড ডেটাবেস ম্যানেজমেন্ট সিস্টেম"],
-    answer: "রিলেশনাল ডেটাবেস ম্যানেজমেন্ট সিস্টেম"
+    question: "একটি SQL Query-তে WHERE Clause ব্যবহার করার প্রধান কারণ কী?",
+<<<<<<< HEAD
+    options: ["নতুন টেবিল তৈরি করা", "নির্দিষ্ট শর্ত অনুযায়ী রেকর্ড নির্বাচন করা", "টেবিলের নাম পরিবর্তন করা", "সব রেকর্ড মুছে ফেলা"],
+    answer: "নির্দিষ্ট শর্ত অনুযায়ী রেকর্ড নির্বাচন করা"
   },
   {
     id: 26,
-    question: "একাধিক টেবিল থেকে তথ্য প্রিন্ট বা প্রদর্শনের জন্য সুন্দরভাবে সাজানোকে কী বলে?",
-    options: ["ফর্ম", "রিপোর্ট", "কোয়েরি", "ম্যাক্রো"],
-    answer: "রিপোর্ট"
+    question: "একটি Student টেবিলের Marks ফিল্ড থেকে সর্বোচ্চ নম্বর বের করতে কোন Aggregate Function ব্যবহার করা হয়?",
+=======
+    options: ["নতুন টেবিল তৈরি করা", "নির্দিষ্ট শর্ত অনুযায়ী রেকর্ড নির্বাচন করা", "টেবিলের নাম পরিবর্তন করা", "সব রেকর্ড মুছে ফেলা"],
+    answer: "নির্দিষ্ট শর্ত অনুযায়ী রেকর্ড নির্বাচন করা"
+  },
+  {
+    id: 26,
+    question: "একটি Student টেবিলের Marks ফিল্ড থেকে সর্বোচ্চ নম্বর বের করতে কোন Aggregate Function ব্যবহার করা হয়?",
+>>>>>>> 398eef3 (Store CQ questions with student answers in Google Sheet)
+    options: ["MIN()", "COUNT()", "MAX()", "SUM()"],
+    answer: "MAX()"
   },
   {
     id: 27,
-    question: "ডেটাবেসে সহজে ডেটা এন্ট্রি করার জন্য কোনটি ব্যবহৃত হয়?",
-    options: ["রিপোর্ট", "ফর্ম", "কোয়েরি", "মডিউল"],
-    answer: "ফর্ম"
+<<<<<<< HEAD
+    question: "একটি Employee টেবিলে মোট কতজন কর্মচারী আছে তা গণনা করতে কোন SQL Function ব্যবহার করা হয়?",
+=======
+    question: "একটি Employee টেবিলে মোট কতজন কর্মচারী আছে তা গণনা করতে কোন SQL Function ব্যবহার করা হয়?",
+>>>>>>> 398eef3 (Store CQ questions with student answers in Google Sheet)
+    options: ["SUM()", "COUNT()", "AVG()", "MAX()"],
+    answer: "COUNT()"
   },
   {
     id: 28,
-    question: "কোনো ফিল্ডে সর্বনিম্ন বা সর্বোচ্চ মান বের করতে কোন ধরনের কোয়েরি ব্যবহৃত হয়?",
-    options: ["সিলেক্ট কোয়েরি", "প্যারামিটার কোয়েরি", "ক্রসট্যাব কোয়েরি", "অ্যাকশন কোয়েরি"],
-    answer: "সিলেক্ট কোয়েরি"
+<<<<<<< HEAD
+    question: "একটি ডেটাবেসে কোনো শিক্ষার্থীর Phone ফিল্ডে এখনো কোনো তথ্য দেওয়া হয়নি। এই অবস্থাকে SQL-এ কী দিয়ে প্রকাশ করা হয়?",
+=======
+    question: "একটি ডেটাবেসে কোনো শিক্ষার্থীর Phone ফিল্ডে এখনো কোনো তথ্য দেওয়া হয়নি। এই অবস্থাকে SQL-এ কী দিয়ে প্রকাশ করা হয়?",
+>>>>>>> 398eef3 (Store CQ questions with student answers in Google Sheet)
+    options: ["0", "NULL", "FALSE", "SPACE"],
+    answer: "NULL"
   },
   {
     id: 29,
-    question: "একই ডেটাবেস ফাইলে একাধিক টেবিলের মধ্যে সম্পর্ক তৈরি করা যায় কোন ডেটাবেসে?",
-    options: ["ফ্ল্যাট ফাইল ডেটাবেস", "রিলেশনাল ডেটাবেস", "টেক্সট ডেটাবেস", "সিম্পল ডেটাবেস"],
-    answer: "রিলেশনাল ডেটাবেস"
+    question: "একটি ডেটাবেসের টেবিলের কাঠামো, ফিল্ডের নাম এবং Data Type নির্ধারণের কাজ কোন Language Category-এর অন্তর্ভুক্ত?",
+    options: ["DML", "DDL", "DCL", "TCL"],
+    answer: "DDL"
   },
   {
     id: 30,
-    question: "নিচের কোনটি ডেটাবেসের কলামকে নির্দেশ করে?",
-    options: ["রেকর্ড", "ফিল্ড", "রো", "এনটিটি"],
-    answer: "ফিল্ড"
+<<<<<<< HEAD
+    question: "একটি ব্যাংকের ডেটাবেসে একজন ব্যবহারকারী অনুমতি ছাড়া অন্যের অ্যাকাউন্টের তথ্য দেখতে পারছে। কোন ব্যবস্থা ডেটাবেসের তথ্যের গোপনীয়তা রক্ষায় সবচেয়ে সহায়ক?",
+=======
+    question: "একটি ব্যাংকের ডেটাবেসে একজন ব্যবহারকারী অনুমতি ছাড়া অন্যের অ্যাকাউন্টের তথ্য দেখতে পারছে। কোন ব্যবস্থা ডেটাবেসের তথ্যের গোপনীয়তা রক্ষায় সবচেয়ে সহায়ক?",
+>>>>>>> 398eef3 (Store CQ questions with student answers in Google Sheet)
+    options: ["Sorting", "Filtering", "Access Control ও Encryption", "Indexing"],
+    answer: "Access Control ও Encryption"
   }
 ];
 
 export const cqQuestions = [
   {
     id: "cq1",
-    title: "প্রশ্ন ১ (টেবিল তৈরি)",
-    instruction: "উপরের 'শিক্ষার্থী' টেবিলটি তৈরি করার জন্য সঠিক এসকিউএল কোয়েরিটি লেখো। (কলামগুলো: রোল-পূর্ণসংখ্যা ও প্রাইমারি কি, নাম-লেখা, বিভাগ-লেখা, বেতন-পূর্ণসংখ্যা)।"
+    title: "প্রশ্ন ১ (টেবিল বিশ্লেষণ ও তৈরি)",
+    instruction: "একটি কলেজের ডেটাবেসে Student নামে একটি টেবিল তৈরি করতে হবে। টেবিলে Roll (পূর্ণসংখ্যা), Name (লেখা), Department (লেখা), GPA (দশমিক সংখ্যা) এবং Phone (লেখা) ফিল্ড থাকবে। Roll হবে Primary Key। CREATE TABLE ব্যবহার করে সম্পূর্ণ SQL Query লেখো।"
   },
   {
     id: "cq2",
-    title: "প্রশ্ন ২ (ডেটা সংযোজন)",
-    instruction: "টেবিলটিতে রোল: ১০৪, নাম: 'তানভীর', বিভাগ: 'মানবিক', বেতন: ১৮০০ — এই নতুন তথ্যটি সংযোজন করার কোয়েরি লেখো।"
+    title: "প্রশ্ন ২ (ডেটা সংযোজন ও অনুসন্ধান)",
+    instruction: "Student টেবিলে Roll: 205, Name: 'Rahim', Department: 'Science', GPA: 4.85 এবং Phone: '01712345678' তথ্য সংযোজন করো। এরপর Science বিভাগের শিক্ষার্থীদের Name ও GPA প্রদর্শনের SQL Query লেখো।"
   },
   {
     id: "cq3",
-    title: "প্রশ্ন ৩ (সকল তথ্য প্রদর্শন)",
-    instruction: "টেবিলটির সকল শিক্ষার্থীর সম্পূর্ণ তথ্য একসাথে দেখানোর জন্য কোয়েরি লেখো।"
+    title: "প্রশ্ন ৩ (শর্ত ও Aggregate Function)",
+<<<<<<< HEAD
+    instruction: "একটি Student টেবিলে Roll, Name, Department ও Marks ফিল্ড রয়েছে। (ক) যেসব শিক্ষার্থীর Marks ৮০-এর বেশি তাদের সব তথ্য দেখাও। (খ) সর্বোচ্চ Marks নির্ণয় করো। (গ) মোট শিক্ষার্থীর সংখ্যা নির্ণয় করো। (ঘ) Marks-এর নিম্নক্রম অনুসারে শিক্ষার্থীদের সাজাও। প্রতিটির SQL Query লেখো।"
+=======
+    instruction: "একটি Student টেবিলে Roll, Name, Department ও Marks ফিল্ড রয়েছে। (ক) যেসব শিক্ষার্থীর Marks ৮০-এর বেশি তাদের সব তথ্য দেখাও। (খ) সর্বোচ্চ Marks নির্ণয় করো। (গ) মোট শিক্ষার্থীর সংখ্যা নির্ণয় করো। (ঘ) Marks-এর নিম্নক্রম অনুসারে শিক্ষার্থীদের সাজাও। প্রতিটির SQL Query লেখো।"
+>>>>>>> 398eef3 (Store CQ questions with student answers in Google Sheet)
   },
   {
     id: "cq4",
-    title: "প্রশ্ন ৪ (শর্তসাপেক্ষে তথ্য খোঁজা)",
-    instruction: "যাদের বিভাগ 'বিজ্ঞান' অথবা যাদের বেতন ২০০০ টাকার বেশি, শুধুমাত্র তাদের নাম ও রোল দেখানোর জন্য কোয়েরি লেখো।"
+    title: "প্রশ্ন ৪ (টেবিলের সম্পর্ক ও হালনাগাদ)",
+<<<<<<< HEAD
+    instruction: "একটি প্রতিষ্ঠানের Student এবং Result নামে দুটি টেবিল রয়েছে। Student টেবিলের Roll হলো Primary Key এবং Result টেবিলের Roll হলো Foreign Key। (ক) Result টেবিলে নতুন ফিল্ড যোগ করার SQL Query লেখো। (খ) Roll 105-এর শিক্ষার্থীর Marks 90 করার Query লেখো। (গ) Roll 105-এর ফলাফল প্রদর্শনের Query লেখো। (ঘ) Primary Key ও Foreign Key-এর মধ্যে পার্থক্য ব্যাখ্যা করো।"
+=======
+    instruction: "একটি প্রতিষ্ঠানের Student এবং Result নামে দুটি টেবিল রয়েছে। Student টেবিলের Roll হলো Primary Key এবং Result টেবিলের Roll হলো Foreign Key। (ক) Result টেবিলে নতুন ফিল্ড যোগ করার SQL Query লেখো। (খ) Roll 105-এর শিক্ষার্থীর Marks 90 করার Query লেখো। (গ) Roll 105-এর ফলাফল প্রদর্শনের Query লেখো। (ঘ) Primary Key ও Foreign Key-এর মধ্যে পার্থক্য ব্যাখ্যা করো।"
+>>>>>>> 398eef3 (Store CQ questions with student answers in Google Sheet)
   }
 ];
