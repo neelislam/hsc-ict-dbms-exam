@@ -33,26 +33,34 @@ export default function ExamPage() {
 
     const finalScore = calculateScore();
 
-    // কোন প্রশ্নে কী উত্তর দিয়েছে তার সংক্ষিপ্ত সারসংক্ষেপ
+    // কোন প্রশ্নে কী উত্তর দিয়েছে তার সংক্ষিপ্ত সারসংক্ষেপ
     const mcqSummary = mcqQuestions
       .map((q, i) => `${i + 1}:${mcqAnswers[q.id] || "-"}`)
       .join(" | ");
+
+    // প্রতিটি CQ-এর প্রশ্নসহ স্টুডেন্টের উত্তর তৈরি
+    const buildCqEntry = (cqId) => {
+      const cq = cqQuestions.find((item) => item.id === cqId);
+      const ans = (cqAnswers[cqId] || "").trim() || "উত্তর দেয়নি";
+      if (!cq) return ans;
+      return `${cq.title}: ${cq.instruction}\n\nউত্তর:\n${ans}`;
+    };
 
     const payload = {
       name: studentName,
       phone: studentPhone,
       score: `${finalScore} / ${mcqQuestions.length}`,
-      cq1: cqAnswers["cq1"] || "",
-      cq2: cqAnswers["cq2"] || "",
-      cq3: cqAnswers["cq3"] || "",
-      cq4: cqAnswers["cq4"] || "",
+      cq1Full: buildCqEntry("cq1"),
+      cq2Full: buildCqEntry("cq2"),
+      cq3Full: buildCqEntry("cq3"),
+      cq4Full: buildCqEntry("cq4"),
       mcqSummary,
     };
 
     try {
       await fetch(GOOGLE_SHEET_URL, {
         method: "POST",
-        mode: "no-cors", // CORS এরর এড়ানোর জন্য
+        mode: "no-cors", // CORS এরর এড়ানোর জন্য
         headers: {
           "Content-Type": "application/json",
         },
@@ -67,15 +75,15 @@ export default function ExamPage() {
     }
   }, [calculateScore, cqAnswers, isSubmitting, mcqAnswers, studentName, studentPhone]);
 
-  // টাইমার লজিক
+  // টাইমার কাউন্টডাউন
   useEffect(() => {
-    if (step !== "exam" || isSubmitting) return;
+    if (step !== "exam" || isSubmitting || timeLeft <= 0) return;
 
     const timer = setInterval(() => {
       setTimeLeft((prev) => {
         if (prev <= 1) {
           clearInterval(timer);
-          handleFinishExam();
+          window.setTimeout(() => handleFinishExam(), 0);
           return 0;
         }
         return prev - 1;
@@ -83,9 +91,9 @@ export default function ExamPage() {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [step, isSubmitting, handleFinishExam]);
+  }, [step, isSubmitting, timeLeft, handleFinishExam]);
 
-  // সময়কে মিনিট:সেকেন্ড ফরম্যাটে রূপান্তর
+  // সময়কে মিনিট:সেকেন্ড ফরম্যাটে রূপান্তর
   const formatTime = (seconds) => {
     const m = Math.floor(seconds / 60);
     const s = seconds % 60;
@@ -94,9 +102,9 @@ export default function ExamPage() {
 
   // পরীক্ষা শুরু
   const handleStartExam = (e) => {
-    e.preventEvent();
+    e?.preventDefault?.();
     if (!studentName.trim() || !studentPhone.trim()) {
-      alert("দয়া করে তোমার নাম এবং ফোন নম্বর সঠিকভাবে দাও!");
+      alert("দয়া করে তোমার নাম এবং ফোন নম্বর সঠিকভাবে দাও!");
       return;
     }
     setStep("exam");
@@ -125,7 +133,7 @@ export default function ExamPage() {
               তথ্য ও যোগাযোগ প্রযুক্তি পরীক্ষা
             </h1>
             <p className="text-slate-500 text-sm mt-1">
-              অধ্যায় ৬: ডেটাবেস ম্যানেজমেন্ট সিস্টেম
+              অধ্যায় ৬: ডেটাবেস ম্যানেজমেন্ট সিস্টেম
             </p>
           </div>
 
@@ -159,17 +167,17 @@ export default function ExamPage() {
             </div>
 
             <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-sm text-amber-800">
-              <p className="font-semibold mb-1">পরীক্ষার নিয়মাবলী:</p>
+              <p className="font-semibold mb-1">পরীক্ষার নিয়মাবলী:</p>
               <ul className="list-disc list-inside space-y-1 text-xs">
-                <li>মোট সময়: ৩০ মিনিট (সময় শেষ হলে অটো সাবমিট হবে)</li>
-                <li>৩০টি বহুনির্বাচনি এবং ৪টি কোয়েরি প্রশ্ন থাকবে</li>
-                <li>পরীক্ষা শেষ না হওয়া পর্যন্ত কোনো উত্তর দেখা যাবে না</li>
+                <li>মোট সময়: ৩০ মিনিট (সময় শেষ হলে অটো সাবমিট হবে)</li>
+                <li>৩০টি বহুনির্বাচনি এবং ৪টি কোয়েরি প্রশ্ন থাকবে</li>
+                <li>পরীক্ষা শেষ না হওয়া পর্যন্ত কোনো উত্তর দেখা যাবে না</li>
               </ul>
             </div>
 
             <button
               type="submit"
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition duration-200"
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition duration-200 cursor-pointer"
             >
               পরীক্ষা শুরু করো
             </button>
@@ -199,7 +207,7 @@ export default function ExamPage() {
                   : "bg-blue-50 text-blue-700"
               }`}
             >
-              সময় বাকি: {formatTime(timeLeft)}
+              সময় বাকি: {formatTime(timeLeft)}
             </div>
           </div>
         </header>
@@ -244,14 +252,14 @@ export default function ExamPage() {
             </div>
           </section>
 
-          {/* সৃজনশীল / কোয়েরি অংশ */}
+          {/* সৃজনশীল / কোয়েরি অংশ */}
           <section className="bg-white rounded-2xl shadow-sm p-5 space-y-5">
             <div>
               <h2 className="text-lg font-bold text-slate-800 border-b pb-2 mb-3">
-                খ বিভাগ: ডেটাবেস কোয়েরি (সৃজনশীল)
+                খ বিভাগ: ডেটাবেস কোয়েরি (সৃজনশীল)
               </h2>
               <p className="text-sm text-slate-600 mb-3">
-                নিচের <strong>&lsquo;শিক্ষার্থী&rsquo;</strong> টেবিলটি ভালো করে লক্ষ্য করো এবং প্রশ্নগুলোর কোয়েরি লেখো:
+                নিচের <strong>&lsquo;শিক্ষার্থী&rsquo;</strong> টেবিলটি ভালো করে লক্ষ্য করো এবং প্রশ্নগুলোর কোয়েরি লেখো:
               </p>
 
               {/* নমুনা টেবিল */}
@@ -275,7 +283,7 @@ export default function ExamPage() {
                     <tr className="border-b">
                       <td className="px-4 py-2">১০২</td>
                       <td className="px-4 py-2">নাফিসা</td>
-                      <td className="px-4 py-2">ব্যবসায়</td>
+                      <td className="px-4 py-2">ব্যবসায়</td>
                       <td className="px-4 py-2">২০০০</td>
                     </tr>
                     <tr>
@@ -297,7 +305,7 @@ export default function ExamPage() {
                   </label>
                   <textarea
                     rows={3}
-                    placeholder="এখানে তোমার কোয়েরি লেখো..."
+                    placeholder="এখানে তোমার কোয়েরি লেখো..."
                     value={cqAnswers[cq.id] || ""}
                     onChange={(e) => handleCqChange(cq.id, e.target.value)}
                     className="w-full p-3 border border-slate-300 rounded-xl font-mono text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none text-slate-800"
@@ -314,7 +322,7 @@ export default function ExamPage() {
             className={`w-full text-white font-bold py-4 rounded-xl shadow-md text-lg transition ${
               isSubmitting
                 ? "bg-gray-400 cursor-not-allowed"
-                : "bg-green-600 hover:bg-green-700"
+                : "bg-green-600 hover:bg-green-700 cursor-pointer"
             }`}
           >
             {isSubmitting ? "ফলাফল জমা হচ্ছে..." : "পরীক্ষা শেষ করো"}
@@ -331,7 +339,7 @@ export default function ExamPage() {
       <div className="max-w-2xl mx-auto space-y-6">
         <div className="bg-white rounded-2xl shadow-lg p-6 text-center">
           <h1 className="text-2xl font-bold text-slate-800 mb-1">
-            পরীক্ষা সম্পন্ন হয়েছে!
+            পরীক্ষা সম্পন্ন হয়েছে!
           </h1>
           <p className="text-slate-600 mb-4">
             শিক্ষার্থী: <strong>{studentName}</strong> ({studentPhone})
@@ -346,7 +354,7 @@ export default function ExamPage() {
             </p>
           </div>
           <p className="text-xs text-slate-500 mt-3">
-            তোমার ফলাফল ও কোয়েরিগুলো সফলভাবে স্যারের কাছে জমা হয়েছে।
+            তোমার ফলাফল ও কোয়েরিগুলো সফলভাবে স্যারের কাছে জমা হয়েছে।
           </p>
         </div>
 
