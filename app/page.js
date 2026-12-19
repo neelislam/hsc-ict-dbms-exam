@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback } from "react";
 import { mcqQuestions, cqQuestions } from "../data/questions";
 
 const GOOGLE_SHEET_URL =
-  "https://script.google.com/macros/s/AKfycbyVm9eh7tCc_yYzepzjMfBc9nqKrzEFUcGB-JCGc7a4P9jTilBIjWHhO_JFOlNttBZ_LA/exec";
+  "https://script.google.com/macros/s/AKfycbxik8m5kxkeiRsuR_i-EPJpzOQj9wM9UW6rITXfVP0oexvLiZkBHYTNFqk4t_vhnUtGIA/exec";
 
 export default function ExamPage() {
   // স্টেটসমূহ
@@ -14,6 +14,7 @@ export default function ExamPage() {
   const [mcqAnswers, setMcqAnswers] = useState({});
   const [cqAnswers, setCqAnswers] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState("idle"); // idle | sent | failed
 
   // স্কোর হিসাব করা
   const calculateScore = useCallback(() => {
@@ -46,14 +47,23 @@ export default function ExamPage() {
       return `${cq.title}: ${cq.instruction}\n\nউত্তর:\n${ans}`;
     };
 
+    const cq1Full = buildCqEntry("cq1");
+    const cq2Full = buildCqEntry("cq2");
+    const cq3Full = buildCqEntry("cq3");
+    const cq4Full = buildCqEntry("cq4");
+
     const payload = {
-      name: studentName,
-      phone: studentPhone,
+      name: studentName.trim(),
+      phone: studentPhone.trim(),
       score: `${finalScore} / ${mcqQuestions.length}`,
-      cq1Full: buildCqEntry("cq1"),
-      cq2Full: buildCqEntry("cq2"),
-      cq3Full: buildCqEntry("cq3"),
-      cq4Full: buildCqEntry("cq4"),
+      cq1: cqAnswers["cq1"] || "",
+      cq2: cqAnswers["cq2"] || "",
+      cq3: cqAnswers["cq3"] || "",
+      cq4: cqAnswers["cq4"] || "",
+      cq1Full,
+      cq2Full,
+      cq3Full,
+      cq4Full,
       mcqSummary,
     };
 
@@ -62,12 +72,14 @@ export default function ExamPage() {
         method: "POST",
         mode: "no-cors", // CORS এরর এড়ানোর জন্য
         headers: {
-          "Content-Type": "application/json",
+          "Content-Type": "text/plain;charset=utf-8",
         },
         body: JSON.stringify(payload),
       });
+      setSubmitStatus("sent");
     } catch (error) {
       console.error("Result submit failed:", error);
+      setSubmitStatus("failed");
     } finally {
       setIsSubmitting(false);
       setStep("result");
@@ -80,18 +92,22 @@ export default function ExamPage() {
     if (step !== "exam" || isSubmitting || timeLeft <= 0) return;
 
     const timer = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          window.setTimeout(() => handleFinishExam(), 0);
-          return 0;
-        }
-        return prev - 1;
-      });
+      setTimeLeft((prev) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [step, isSubmitting, timeLeft, handleFinishExam]);
+  }, [step, isSubmitting, timeLeft]);
+
+  // সময় শেষ হলে অটো সাবমিট
+  useEffect(() => {
+    if (step !== "exam" || timeLeft !== 0 || isSubmitting) return;
+
+    const timeoutId = window.setTimeout(() => {
+      handleFinishExam();
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [step, timeLeft, isSubmitting, handleFinishExam]);
 
   // সময়কে মিনিট:সেকেন্ড ফরম্যাটে রূপান্তর
   const formatTime = (seconds) => {
@@ -107,6 +123,7 @@ export default function ExamPage() {
       alert("দয়া করে তোমার নাম এবং ফোন নম্বর সঠিকভাবে দাও!");
       return;
     }
+    setSubmitStatus("idle");
     setStep("exam");
   };
 
@@ -354,7 +371,9 @@ export default function ExamPage() {
             </p>
           </div>
           <p className="text-xs text-slate-500 mt-3">
-            তোমার ফলাফল ও কোয়েরিগুলো সফলভাবে স্যারের কাছে জমা হয়েছে।
+            {submitStatus === "failed"
+              ? "নেটওয়ার্ক সমস্যার কারণে শিট পাঠানো যায়নি; দয়া করে স্যারকে স্ক্রিনশট দাও।"
+              : "তোমার ফলাফল ও কোয়েরিগুলো সফলভাবে স্যারের কাছে জমা হয়েছে।"}
           </p>
         </div>
 
