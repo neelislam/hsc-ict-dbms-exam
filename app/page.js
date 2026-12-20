@@ -10,7 +10,7 @@ export default function ExamPage() {
   const [step, setStep] = useState("login"); // login | exam | result
   const [studentName, setStudentName] = useState("");
   const [studentPhone, setStudentPhone] = useState("");
-  const [timeLeft, setTimeLeft] = useState(30 * 60); // ৩০ মিনিট = ১৮০০ সেকেন্ড
+  const [timeLeft, setTimeLeft] = useState(50 * 60); // ৫০ মিনিট = ৩০০০ সেকেন্ড
   const [mcqAnswers, setMcqAnswers] = useState({});
   const [cqAnswers, setCqAnswers] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -51,6 +51,7 @@ export default function ExamPage() {
     const cq2Full = buildCqEntry("cq2");
     const cq3Full = buildCqEntry("cq3");
     const cq4Full = buildCqEntry("cq4");
+    const cq5Full = buildCqEntry("cq5");
 
     const payload = {
       name: studentName.trim(),
@@ -60,10 +61,12 @@ export default function ExamPage() {
       cq2: cqAnswers["cq2"] || "",
       cq3: cqAnswers["cq3"] || "",
       cq4: cqAnswers["cq4"] || "",
+      cq5: cqAnswers["cq5"] || "",
       cq1Full,
       cq2Full,
       cq3Full,
       cq4Full,
+      cq5Full,
       mcqSummary,
     };
 
@@ -102,11 +105,11 @@ export default function ExamPage() {
   useEffect(() => {
     if (step !== "exam" || timeLeft !== 0 || isSubmitting) return;
 
-    const timeoutId = window.setTimeout(() => {
+    const timer = setTimeout(() => {
       handleFinishExam();
     }, 0);
 
-    return () => window.clearTimeout(timeoutId);
+    return () => clearTimeout(timer);
   }, [step, timeLeft, isSubmitting, handleFinishExam]);
 
   // সময়কে মিনিট:সেকেন্ড ফরম্যাটে রূপান্তর
@@ -186,8 +189,8 @@ export default function ExamPage() {
             <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-sm text-amber-800">
               <p className="font-semibold mb-1">পরীক্ষার নিয়মাবলী:</p>
               <ul className="list-disc list-inside space-y-1 text-xs">
-                <li>মোট সময়: ৩০ মিনিট (সময় শেষ হলে অটো সাবমিট হবে)</li>
-                <li>৩০টি বহুনির্বাচনি এবং ৪টি কোয়েরি প্রশ্ন থাকবে</li>
+                <li>মোট সময়: ৫০ মিনিট (সময় শেষ হলে অটো সাবমিট হবে)</li>
+                <li>৫০টি বহুনির্বাচনি এবং ৫টি কোয়েরি প্রশ্ন থাকবে</li>
                 <li>পরীক্ষা শেষ না হওয়া পর্যন্ত কোনো উত্তর দেখা যাবে না</li>
               </ul>
             </div>
@@ -233,7 +236,7 @@ export default function ExamPage() {
           {/* বহুনির্বাচনি অংশ */}
           <section className="bg-white rounded-2xl shadow-sm p-5">
             <h2 className="text-lg font-bold text-slate-800 border-b pb-2 mb-4">
-              ক বিভাগ: বহুনির্বাচনি প্রশ্ন (৩০টি)
+              ক বিভাগ: বহুনির্বাচনি প্রশ্ন (৫০টি)
             </h2>
 
             <div className="space-y-6">
@@ -372,7 +375,7 @@ export default function ExamPage() {
           </div>
           <p className="text-xs text-slate-500 mt-3">
             {submitStatus === "failed"
-              ? "নেটওয়ার্ক সমস্যার কারণে শিট পাঠানো যায়নি; দয়া করে স্যারকে স্ক্রিনশট দাও।"
+              ? "নেটওয়ার্ক সমস্যার কারণে শিট পাঠানো যায়নি; দয়া করে স্যারকে স্ক্রিনশট দাও।"
               : "তোমার ফলাফল ও কোয়েরিগুলো সফলভাবে স্যারের কাছে জমা হয়েছে।"}
           </p>
         </div>
