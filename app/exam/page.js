@@ -1,59 +1,44 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import { verbExamQuestions } from "../../data/verbExamQuestions";
 import ResultSheet from "./ResultSheet";
-import { mcqQuestions, cqQuestions } from "../../data/questions";
 
 const GOOGLE_SHEET_URL =
   "https://script.google.com/macros/s/AKfycbxik8m5kxkeiRsuR_i-EPJpzOQj9wM9UW6rITXfVP0oexvLiZkBHYTNFqk4t_vhnUtGIA/exec";
 
-const inputClass =
-  "w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none text-slate-800";
-
-const sampleRows = [
-  ["রোল", "নাম", "বিভাগ", "বেতন"],
-  ["১০১", "সাকিব", "বিজ্ঞান", "২৫০০"],
-  ["১০২", "নাফিসা", "ব্যবসায়", "২০০০"],
-  ["১০৩", "রাফি", "বিজ্ঞান", "২২০০"],
-];
-
-export default function ExamPage() {
+export default function VerbExamPage() {
   const [step, setStep] = useState("login"); // login | exam | result
   const [studentName, setStudentName] = useState("");
   const [studentPhone, setStudentPhone] = useState("");
-  const [timeLeft, setTimeLeft] = useState(50 * 60);
-  const [mcqAnswers, setMcqAnswers] = useState({});
-  const [cqAnswers, setCqAnswers] = useState({});
+  const [timeLeft, setTimeLeft] = useState(40 * 60); // ৪০ মিনিট
+  const [answers, setAnswers] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState("idle"); // idle | sent | failed
+  const [submitStatus, setSubmitStatus] = useState("idle");
 
-  const calculateScore = useCallback(
-    () => mcqQuestions.filter((q) => mcqAnswers[q.id] === q.answer).length,
-    [mcqAnswers]
-  );
+  const calculateScore = useCallback(() => {
+    return verbExamQuestions.reduce(
+      (sum, q) => sum + (answers[q.id] === q.answer ? 1 : 0),
+      0
+    );
+  }, [answers]);
 
-  // পরীক্ষা শেষ করা এবং Google Sheet-এ পাঠানো
   const handleFinishExam = useCallback(async () => {
     if (isSubmitting) return;
     setIsSubmitting(true);
 
+    const score = calculateScore();
+    const summary = verbExamQuestions
+      .map((q, i) => `${i + 1}:${answers[q.id] || "-"}`)
+      .join(" | ");
+
     const payload = {
+      examType: "HSC_27_VERB_PRACTICE_50",
       name: studentName.trim(),
       phone: studentPhone.trim(),
-      score: `${calculateScore()} / ${mcqQuestions.length}`,
-      mcqSummary: mcqQuestions
-        .map((q, i) => `${i + 1}:${mcqAnswers[q.id] || "-"}`)
-        .join(" | "),
+      score: `${score} / ${verbExamQuestions.length}`,
+      mcqSummary: summary,
     };
-
-    ["cq1", "cq2", "cq3", "cq4", "cq5"].forEach((id) => {
-      const cq = cqQuestions.find((item) => item.id === id);
-      const ans = (cqAnswers[id] || "").trim() || "উত্তর দেয়নি";
-      payload[id] = cqAnswers[id] || "";
-      payload[`${id}Full`] = cq
-        ? `${cq.title}: ${cq.instruction}\n\nউত্তর:\n${ans}`
-        : ans;
-    });
 
     try {
       await fetch(GOOGLE_SHEET_URL, {
@@ -64,16 +49,15 @@ export default function ExamPage() {
       });
       setSubmitStatus("sent");
     } catch (error) {
-      console.error("Result submit failed:", error);
+      console.error("Verb exam submit failed:", error);
       setSubmitStatus("failed");
     } finally {
       setIsSubmitting(false);
       setStep("result");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-  }, [calculateScore, cqAnswers, isSubmitting, mcqAnswers, studentName, studentPhone]);
+  }, [answers, calculateScore, isSubmitting, studentName, studentPhone]);
 
-  // টাইমার
   useEffect(() => {
     if (step !== "exam" || isSubmitting || timeLeft <= 0) return;
     const timer = setInterval(() => {
@@ -82,7 +66,6 @@ export default function ExamPage() {
     return () => clearInterval(timer);
   }, [step, isSubmitting, timeLeft]);
 
-  // সময় শেষ হলে অটো সাবমিট
   useEffect(() => {
     if (step !== "exam" || timeLeft !== 0 || isSubmitting) return;
     const timer = setTimeout(() => handleFinishExam(), 0);
@@ -92,188 +75,195 @@ export default function ExamPage() {
   const formatTime = (seconds) => {
     const m = Math.floor(seconds / 60);
     const s = seconds % 60;
-    return `${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
   };
 
   const handleStartExam = (e) => {
-    e?.preventDefault?.();
+    e.preventDefault();
     if (!studentName.trim() || !studentPhone.trim()) {
-      alert("দয়া করে তোমার নাম এবং ফোন নম্বর সঠিকভাবে দাও!");
+      alert("দয়া করে তোমার নাম এবং মোবাইল নম্বর দাও!");
       return;
     }
+    setAnswers({});
+    setTimeLeft(40 * 60);
     setSubmitStatus("idle");
     setStep("exam");
   };
 
-  // ১. লগইন স্ক্রিন
   if (step === "login") {
     return (
-      <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4 font-sans">
-        <div className="bg-white w-full max-w-md rounded-2xl shadow-lg p-6">
-          <Link href="/" className="text-blue-700 text-sm">← হোম</Link>
-          <div className="text-center mb-6">
-            <span className="inline-block bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full mb-2">
-              এইচএসসি ব্যাচ ২৭
-            </span>
-            <h1 className="text-2xl font-bold text-slate-800">তথ্য ও যোগাযোগ প্রযুক্তি পরীক্ষা</h1>
-            <p className="text-slate-500 text-sm mt-1">অধ্যায় ৬: ডেটাবেস ম্যানেজমেন্ট সিস্টেম</p>
+      <div className="min-h-screen bg-slate-100 flex flex-col items-center justify-center p-4 font-sans">
+        <div className="w-full max-w-md space-y-4">
+          <div className="bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200 flex gap-2">
+            <div className="flex-1 text-center py-2.5 px-4 rounded-xl bg-blue-600 text-white font-bold text-sm">
+              📝 Verb Exam
+            </div>
+            <Link
+              href="/materials"
+              className="flex-1 text-center py-2.5 px-4 rounded-xl text-slate-700 hover:bg-slate-100 font-bold text-sm transition"
+            >
+              📚 স্টাডি ম্যাটেরিয়ালস
+            </Link>
           </div>
 
-          <form onSubmit={handleStartExam} className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">তোমার পুরো নাম</label>
-              <input
-                type="text"
-                required
-                placeholder="যেমন: রাহাত আহমেদ"
-                value={studentName}
-                onChange={(e) => setStudentName(e.target.value)}
-                className={inputClass}
-              />
+          <div className="bg-white rounded-2xl shadow-lg p-6 border border-slate-200">
+            <div className="text-center mb-6">
+              <span className="inline-block bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full mb-2">
+                এইচএসসি ব্যাচ ২৭ • English 2nd
+              </span>
+              <h1 className="text-2xl font-bold text-slate-800">
+                Right Form of Verbs Test
+              </h1>
+              <p className="text-slate-500 text-sm mt-1">
+                বোর্ড ও টপ কলেজ টেস্টের ৫০টি প্রশ্ন
+              </p>
             </div>
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">মোবাইল নম্বর</label>
-              <input
-                type="tel"
-                required
-                placeholder="০১XXXXXXXXX"
-                value={studentPhone}
-                onChange={(e) => setStudentPhone(e.target.value)}
-                className={inputClass}
-              />
-            </div>
-            <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-sm text-amber-800">
-              <p className="font-semibold mb-1">পরীক্ষার নিয়মাবলী:</p>
-              <ul className="list-disc list-inside space-y-1 text-xs">
-                <li>মোট সময়: ৫০ মিনিট (সময় শেষ হলে অটো সাবমিট হবে)</li>
-                <li>৫০টি বহুনির্বাচনি এবং ৫টি কোয়েরি প্রশ্ন থাকবে</li>
-                <li>পরীক্ষা শেষ না হওয়া পর্যন্ত কোনো উত্তর দেখা যাবে না</li>
-              </ul>
-            </div>
-            <button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl cursor-pointer">
-              পরীক্ষা শুরু করো
-            </button>
-          </form>
+
+            <form onSubmit={handleStartExam} className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">
+                  তোমার পুরো নাম
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="যেমন: রাহাত আহমেদ"
+                  value={studentName}
+                  onChange={(e) => setStudentName(e.target.value)}
+                  className="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none text-slate-800"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">
+                  মোবাইল নম্বর
+                </label>
+                <input
+                  type="tel"
+                  required
+                  placeholder="০১XXXXXXXXX"
+                  value={studentPhone}
+                  onChange={(e) => setStudentPhone(e.target.value)}
+                  className="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none text-slate-800"
+                />
+              </div>
+
+              <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 space-y-1">
+                <p className="font-semibold">নিয়মাবলী:</p>
+                <p>• মোট প্রশ্ন: ৫০টি | সময়: ৪০ মিনিট</p>
+                <p>• শেষে বাংলা ব্যাখ্যাসহ সলভ ও PDF/CSV/TXT ডাউনলোড পাবে</p>
+              </div>
+
+              <button
+                type="submit"
+                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition cursor-pointer"
+              >
+                পরীক্ষা শুরু করো
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     );
   }
 
-  // ২. মূল পরীক্ষার স্ক্রিন
   if (step === "exam") {
+    const answeredCount = Object.keys(answers).length;
     return (
       <div className="min-h-screen bg-slate-100 pb-16 font-sans">
         <header className="sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm px-4 py-3">
-          <div className="max-w-2xl mx-auto flex justify-between items-center">
+          <div className="max-w-3xl mx-auto flex items-center justify-between gap-3">
             <div>
-              <h2 className="font-bold text-slate-800 text-sm sm:text-base">{studentName}</h2>
+              <h2 className="font-bold text-slate-800 text-sm sm:text-base">
+                {studentName} ({answeredCount}/{verbExamQuestions.length})
+              </h2>
               <p className="text-xs text-slate-500">{studentPhone}</p>
             </div>
             <div
-              className={`px-3 py-1.5 rounded-lg font-mono font-bold text-sm sm:text-base ${
-                timeLeft < 300 ? "bg-red-100 text-red-600 animate-pulse" : "bg-blue-50 text-blue-700"
+              className={`px-3 py-1.5 rounded-lg font-mono font-bold text-sm ${
+                timeLeft < 300
+                  ? "bg-red-100 text-red-600 animate-pulse"
+                  : "bg-blue-50 text-blue-700"
               }`}
             >
-              সময় বাকি: {formatTime(timeLeft)}
+              সময়: {formatTime(timeLeft)}
             </div>
           </div>
         </header>
 
-        <main className="max-w-2xl mx-auto p-4 space-y-6">
-          <section className="bg-white rounded-2xl shadow-sm p-5">
-            <h2 className="text-lg font-bold text-slate-800 border-b pb-2 mb-4">
-              ক বিভাগ: বহুনির্বাচনি প্রশ্ন (৫০টি)
-            </h2>
-            <div className="space-y-6">
-              {mcqQuestions.map((q, index) => (
-                <div key={q.id} className="space-y-2.5">
-                  <p className="font-medium text-slate-800 text-sm sm:text-base">
-                    {index + 1}। {q.question}
-                  </p>
-                  <div className="grid grid-cols-1 gap-2">
-                    {q.options.map((opt) => (
-                      <label
-                        key={opt}
-                        className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer text-sm ${
-                          mcqAnswers[q.id] === opt
-                            ? "border-blue-500 bg-blue-50 text-blue-800 font-medium"
-                            : "border-slate-200 hover:bg-slate-50 text-slate-700"
-                        }`}
-                      >
-                        <input
-                          type="radio"
-                          name={`q-${q.id}`}
-                          value={opt}
-                          checked={mcqAnswers[q.id] === opt}
-                          onChange={() => setMcqAnswers((prev) => ({ ...prev, [q.id]: opt }))}
-                          className="w-4 h-4 text-blue-600"
-                        />
-                        {opt}
-                      </label>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
+        <main className="max-w-3xl mx-auto p-4 space-y-5">
+          {verbExamQuestions.map((q, idx) => (
+            <div
+              key={q.id}
+              className="bg-white rounded-2xl shadow-sm p-5 border border-slate-200 space-y-3"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-semibold text-slate-900 text-sm sm:text-base">
+                  {idx + 1}. {q.sentence}
+                </p>
+                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                  {q.source}
+                </span>
+              </div>
 
-          <section className="bg-white rounded-2xl shadow-sm p-5 space-y-5">
-            <div>
-              <h2 className="text-lg font-bold text-slate-800 border-b pb-2 mb-3">
-                খ বিভাগ: ডেটাবেস কোয়েরি (সৃজনশীল)
-              </h2>
-              <p className="text-sm text-slate-600 mb-3">
-                নিচের <strong>&lsquo;শিক্ষার্থী&rsquo;</strong> টেবিলটি ভালো করে লক্ষ্য করো এবং প্রশ্নগুলোর কোয়েরি লেখো:
-              </p>
-              <div className="overflow-x-auto rounded-lg border border-slate-200 mb-4">
-                <table className="w-full text-sm text-left text-slate-700">
-                  <tbody>
-                    {sampleRows.map((row, i) => (
-                      <tr key={row[0]} className={i === 0 ? "bg-slate-100 font-semibold border-b" : "border-b"}>
-                        {row.map((cell) => (
-                          <td key={cell} className="px-4 py-2">{cell}</td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {q.options.map((opt) => {
+                  const selected = answers[q.id] === opt;
+                  return (
+                    <label
+                      key={opt}
+                      className={`flex items-center gap-2.5 p-3 rounded-xl border cursor-pointer text-sm transition ${
+                        selected
+                          ? "border-blue-600 bg-blue-50 text-blue-900 font-semibold"
+                          : "border-slate-200 hover:bg-slate-50 text-slate-700"
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name={`verb-q-${q.id}`}
+                        checked={selected}
+                        onChange={() =>
+                          setAnswers((prev) => ({ ...prev, [q.id]: opt }))
+                        }
+                        className="w-4 h-4 text-blue-600"
+                      />
+                      <span>{opt}</span>
+                    </label>
+                  );
+                })}
               </div>
             </div>
-
-            <div className="space-y-4">
-              {cqQuestions.map((cq) => (
-                <div key={cq.id} className="space-y-2">
-                  <label className="block font-semibold text-slate-800 text-sm">
-                    {cq.title}: {cq.instruction}
-                  </label>
-                  <textarea
-                    rows={3}
-                    placeholder="এখানে তোমার কোয়েরি লেখো..."
-                    value={cqAnswers[cq.id] || ""}
-                    onChange={(e) => setCqAnswers((prev) => ({ ...prev, [cq.id]: e.target.value }))}
-                    className="w-full p-3 border border-slate-300 rounded-xl font-mono text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none text-slate-800"
-                  />
-                </div>
-              ))}
-            </div>
-          </section>
+          ))}
 
           <button
+            type="button"
             onClick={handleFinishExam}
             disabled={isSubmitting}
-            className={`w-full text-white font-bold py-4 rounded-xl shadow-md text-lg ${
-              isSubmitting ? "bg-gray-400 cursor-not-allowed" : "bg-green-600 hover:bg-green-700 cursor-pointer"
+            className={`w-full text-white font-bold py-4 rounded-xl text-lg transition ${
+              isSubmitting
+                ? "bg-slate-400 cursor-not-allowed"
+                : "bg-green-600 hover:bg-green-700 cursor-pointer"
             }`}
           >
-            {isSubmitting ? "ফলাফল জমা হচ্ছে..." : "পরীক্ষা শেষ করো"}
+            {isSubmitting ? "ফলাফল জমা হচ্ছে..." : "পরীক্ষা শেষ করো ও সলভ দেখো"}
           </button>
         </main>
       </div>
     );
   }
 
-  // ৩. ফলাফল স্ক্রিন
   return (
-    <ResultSheet name={studentName} phone={studentPhone} answers={mcqAnswers} submitStatus={submitStatus} />
+    <ResultSheet
+      studentName={studentName}
+      studentPhone={studentPhone}
+      questions={verbExamQuestions}
+      answers={answers}
+      submitStatus={submitStatus}
+      onRestart={() => {
+        setAnswers({});
+        setTimeLeft(40 * 60);
+        setStep("login");
+      }}
+    />
   );
 }
