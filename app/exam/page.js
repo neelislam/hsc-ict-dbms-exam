@@ -11,10 +11,10 @@ export default function VerbExamPage() {
   const [step, setStep] = useState("login"); // login | exam | result
   const [studentName, setStudentName] = useState("");
   const [studentPhone, setStudentPhone] = useState("");
-  const [timeLeft, setTimeLeft] = useState(40 * 60); // ৪০ মিনিট
+  const [timeLeft, setTimeLeft] = useState(40 * 60);
   const [answers, setAnswers] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState("idle");
+  const [submitStatus, setSubmitStatus] = useState("idle"); // idle | sent | failed
 
   const calculateScore = useCallback(() => {
     return verbExamQuestions.reduce(
@@ -23,10 +23,7 @@ export default function VerbExamPage() {
     );
   }, [answers]);
 
-  const handleFinishExam = useCallback(async () => {
-    if (isSubmitting) return;
-    setIsSubmitting(true);
-
+  const sendToSheet = useCallback(async () => {
     const score = calculateScore();
     const summary = verbExamQuestions
       .map((q, i) => `${i + 1}:${answers[q.id] || "-"}`)
@@ -37,7 +34,13 @@ export default function VerbExamPage() {
       name: studentName.trim(),
       phone: studentPhone.trim(),
       score: `${score} / ${verbExamQuestions.length}`,
+      cq1: "",
+      cq2: "",
+      cq3: "",
+      cq4: "",
+      cq5: "",
       mcqSummary: summary,
+      submittedAt: new Date().toISOString(),
     };
 
     try {
@@ -51,12 +54,17 @@ export default function VerbExamPage() {
     } catch (error) {
       console.error("Verb exam submit failed:", error);
       setSubmitStatus("failed");
-    } finally {
-      setIsSubmitting(false);
-      setStep("result");
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-  }, [answers, calculateScore, isSubmitting, studentName, studentPhone]);
+  }, [answers, calculateScore, studentName, studentPhone]);
+
+  const handleFinishExam = useCallback(async () => {
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    await sendToSheet();
+    setIsSubmitting(false);
+    setStep("result");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [isSubmitting, sendToSheet]);
 
   useEffect(() => {
     if (step !== "exam" || isSubmitting || timeLeft <= 0) return;
@@ -259,6 +267,7 @@ export default function VerbExamPage() {
       questions={verbExamQuestions}
       answers={answers}
       submitStatus={submitStatus}
+      onRetrySubmit={sendToSheet}
       onRestart={() => {
         setAnswers({});
         setTimeLeft(40 * 60);

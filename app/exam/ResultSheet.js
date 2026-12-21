@@ -144,6 +144,16 @@ export default function ResultSheet({
               ? "নেটওয়ার্ক সমস্যার কারণে Google Sheet-এ পাঠানো যায়নি; নিচ থেকে CSV/PDF ডাউনলোড করে স্যারকে পাঠাও।"
               : "তোমার ফলাফল Google Sheet-এ জমা হয়েছে। নিচ থেকে রেজাল্ট ও সলভ শিট ডাউনলোড করতে পারবে।"}
           </p>
+          {submitStatus === "failed" && onRetrySubmit && (
+  <button
+    type="button"
+    onClick={onRetrySubmit}
+    className="bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm px-4 py-2.5 rounded-xl cursor-pointer transition"
+  >
+    ☁️ Sheet-এ আবার পাঠাও
+  </button>
+)}
+
 
           <div className="print:hidden flex flex-wrap gap-2.5 mt-5">
             <button
