@@ -4,7 +4,7 @@ import Link from "next/link";
 import { completingQuestions } from "../../data/completingQuestions";
 
 const GOOGLE_SHEET_URL =
-  "https://script.google.com/macros/s/AKfycbxik8m5kxkeiRsuR_i-EPJpzOQj9wM9UW6rITXfVP0oexvLiZkBHYTNFqk4t_vhnUtGIA/exec";
+  "https://script.google.com/macros/s/AKfycbzf7m5Al32LI17J8RcSTRH2owkj9tsWfaiFuOWC99YfLe7XIPF3AWQuj2TqPXlbTgmP2Q/exec";
 
 const STORAGE_KEY = "hsc27_completing_progress_v1";
 
